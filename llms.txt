@@ -1,0 +1,32 @@
+# SAGis XPlan KI
+
+> Web-App von NTI, die georeferenzierte Bebauungspläne, gescannt oder als PDF-Rechtsplan, in XPlanGML umwandelt, das deutsche Standardformat für digitale Plandaten. Englischer Name: SAGis XPlan AI.
+
+Die Website ist auf Deutsch und Englisch verfügbar und benötigt JavaScript. Diese Datei beschreibt deshalb, was dort zu sehen ist: Die Umwandlung von Beispielplänen wird Schritt für Schritt vorgeführt. Eigene Pläne lassen sich auf der Website nur umwandeln, wenn die Engine verbunden ist. Andernfalls übernimmt NTI die Umwandlung als Dienstleistung (SAGis KI, siehe unten).
+
+Die Umwandlung läuft in sechs automatischen Schritten ab:
+
+1. Plan einlesen: Der georeferenzierte Plan wird geladen und an seine echte Position auf der Karte gelegt.
+2. Karte finden: Die KI findet die Karte auf dem Blatt und lässt Legende, Schriftfeld und Rand weg.
+3. Objekterkennung: Die KI erkennt, wofür jede Fläche vorgesehen ist.
+4. Bereinigen: Kleine Fehler und Störungen aus dem Scan werden entfernt.
+5. Flächen zeichnen: Die erkannten Flächen erhalten saubere Umrisse und schließen lückenlos aneinander an (Flächenschluss). Die Grenzen können an ALKIS-Flurstücke angepasst werden, außer in Bayern, wo es keinen offenen Flurstücksdienst gibt.
+6. XPlanGML erstellen: Die Flächen werden als XPlanGML-Datei gespeichert.
+
+Erkannte Flächennutzungen: Wohngebiet, Mischgebiet, Gewerbegebiet, Sondernutzung, Grünfläche, Verkehrsfläche, Verkehrsfläche besonderer Zweckbestimmung, Ver- und Entsorgung, Landwirtschaft, Gemeinbedarf, Flächen für Schutz, Pflege und Entwicklung von Boden, Natur und Landschaft (SPE), Gewässer, Wald und Schienenverkehr und vieles mehr.
+
+Eingabe: GeoTIFF oder PNG/JPG mit World-File (.pgw/.jgw).
+
+## Seiten
+
+- [Web-App](./): Startseite mit den Beispielplänen
+- [Web-App auf Englisch](en.html): dieselbe Seite in englischer Sprache
+- [Beispielpläne](examples/examples.json): JSON-Liste mit Titel, Beschreibung, Scan, World-File, XPlanGML und, bei Daten Dritter, der Datenquelle. Dateipfade sind relativ zu dieser JSON-Datei. Bei Weiterverwendung eines Beispiels die angegebene Quelle nennen; mit `fictional` markierte Pläne sind erfunden.
+
+Eine Beispiel-Vorführung lässt sich mit `./?example=<id>&autoplay` direkt verlinken; die `id` steht in der Liste.
+
+## Dienstleistung und Kontakt
+
+- [SAGis KI](https://www.nti-group.com/de/produkte/sagis-loesungen/sagis-ki/): Produktseite mit Leistungen, Preisen und Kontakt
+- [Impressum](https://www.nti-group.com/de/ueber-nti/impressum/)
+- [Datenschutz](https://www.nti-group.com/de/ueber-nti/datenschutz-nti/)

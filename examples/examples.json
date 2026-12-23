@@ -1,0 +1,48 @@
+{
+  "$comment": "Example plans shown in the demo. To swap the example: drop the scan (PNG/JPG), its world file and the XPlanGML into a folder next to this file and point an entry at it. Paths are relative to this file. 'default' picks the example that is shown first.",
+  "default": "wilhelmsburg97",
+  "examples": [
+    {
+      "id": "wilhelmsburg97",
+      "title": "Bebauungsplan Wilhelmsburg 97",
+      "subtitle": "Wilhelmsburg, Hamburg-Mitte",
+      "description": {
+        "en": "Development plan (2020) between Rahmwerder Straße, Niedergeorgswerder Deich and Buschweide: general residential areas, an urban area, part of a school site and public and private green areas.",
+        "de": "Bebauungsplan (2020) zwischen Rahmwerder Straße, Niedergeorgswerder Deich und Buschweide: allgemeine Wohngebiete, ein urbanes Gebiet, ein Teil eines Schulgeländes sowie öffentliche und private Grünflächen."
+      },
+      "image": "wilhelmsburg97/BPlan003_5-3.png",
+      "worldFile": "wilhelmsburg97/BPlan003_5-3.pgw",
+      "preview": { "image": "wilhelmsburg97/BPlan003_5-3.preview.webp", "worldFile": "wilhelmsburg97/BPlan003_5-3.preview.wld" },
+      "gml": "wilhelmsburg97/BPlan003_5-3.gml",
+      "epsg": 25832,
+      "xplanVersion": "5.3",
+      "mapWindow": [85, 85, 3284, 2731],
+      "durationScale": 1.6,
+      "source": {
+        "provider": "Freie und Hansestadt Hamburg, Bezirksamt Hamburg-Mitte, Fachamt Stadt- und Landschaftsplanung",
+        "url": "https://suche.transparenz.hamburg.de/dataset/bebauungsplan-wilhelmsburg-97-hamburg11",
+        "license": "dl-de/by-2-0",
+        "licenseUrl": "https://www.govdata.de/dl-de/by-2-0",
+        "modified": true
+      }
+    },
+    {
+      "id": "heubach",
+      "title": "Bebauungsplan Nr. 12",
+      "subtitle": "Ski- und Winterpark Heubach, Masserberg",
+      "description": {
+        "en": "Development plan for a ski and winter sports park in the Thuringian Forest: two special-use areas for winter sports, a private green area with ski slopes and toboggan runs, forest and access roads.",
+        "de": "Bebauungsplan für einen Ski- und Winterpark im Thüringer Wald: zwei Sondergebiete für Wintersport, eine private Grünfläche mit Skipisten und Rodelbahnen, Wald und Zufahrtswege."
+      },
+      "image": "heubach/Rechtsplan_Heubach.png",
+      "worldFile": "heubach/Rechtsplan_Heubach.pgw",
+      "preview": { "image": "heubach/Rechtsplan_Heubach.preview.webp", "worldFile": "heubach/Rechtsplan_Heubach.preview.wld" },
+      "gml": "heubach/Ski-_und_Winterpark_Heubach.gml",
+      "epsg": 25832,
+      "xplanVersion": "5.3",
+      "mapWindow": [53, 97, 2162, 1586],
+      "durationScale": 1.6,
+      "fictional": true
+    }
+  ]
+}

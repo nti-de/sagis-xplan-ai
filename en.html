@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // German page only, before the first paint: a visitor whose browser asks for no German, or who chose English
+      // with the switch (src/lib/i18n.svelte.ts), goes to en.html. Not crawlers: they browse in English and must
+      // index the German page here (hreflang x-default). A choice of German keeps everyone here.
+      try {
+        let chosen = null;
+        try {
+          chosen = localStorage.getItem('xplan-ai.lang');
+        } catch {}
+        const german = (navigator.languages || [navigator.language]).some((l) => /^de\b/i.test(l));
+        const crawler = /bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent);
+        const onEnglish = /\/en(\.html)?$/.test(location.pathname);
+        if (!crawler && !onEnglish && (chosen ? chosen === 'en' : !german)) {
+          location.replace('en.html' + location.search + location.hash);
+        }
+      } catch {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      // a theme chosen with the switch (src/lib/theme.svelte.ts) applies before the first paint
+      try {
+        const theme = localStorage.getItem('xplan-ai.theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
+    <title>SAGis XPlan AI – Convert land-use plans to XPlanGML | NTI</title>
+    <meta name="description" content="SAGis XPlan AI by NTI uses AI to convert scanned land-use plans and legally binding PDF plans into standard-compliant XPlanGML files." />
+    <link rel="canonical" href="https://nti-de.github.io/sagis-xplan-ai/en.html" />
+    <link rel="alternate" hreflang="de" href="https://nti-de.github.io/sagis-xplan-ai/" />
+    <link rel="alternate" hreflang="en" href="https://nti-de.github.io/sagis-xplan-ai/en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://nti-de.github.io/sagis-xplan-ai/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SAGis XPlan AI" />
+    <meta property="og:title" content="SAGis XPlan AI – From plan drawing to XPlanGML" />
+    <meta property="og:description" content="Convert scanned land-use plans and legally binding PDF plans into standard-compliant XPlanGML files with AI. With an example plan to watch." />
+    <meta property="og:url" content="https://nti-de.github.io/sagis-xplan-ai/en.html" />
+    <meta property="og:image" content="https://nti-de.github.io/sagis-xplan-ai/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SAGis XPlan AI: a scanned land-use plan next to the recognised areas as XPlanGML" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="./examples/wilhelmsburg97/BPlan003_5-3.preview.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="./assets/overpass-latin-400-normal-BpeLJ0bs.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/ubuntu-latin-300-normal-NpPLQc9R.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/ubuntu-latin-500-normal-CnjGCQfM.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/ubuntu-latin-700-normal-DlYwEzNn.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://nti-de.github.io/sagis-xplan-ai/en.html#app",
+      "name": "SAGis XPlan AI",
+      "alternateName": "SAGis XPlan KI",
+      "url": "https://nti-de.github.io/sagis-xplan-ai/en.html",
+      "description": "SAGis XPlan AI by NTI uses AI to convert scanned land-use plans and legally binding PDF plans into standard-compliant XPlanGML files.",
+      "inLanguage": "en",
+      "image": "https://nti-de.github.io/sagis-xplan-ai/og-image.png",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "GIS",
+      "operatingSystem": "Web browser",
+      "browserRequirements": "Requires JavaScript",
+      "featureList": [
+        "Read the plan",
+        "Find the map",
+        "Object recognition",
+        "Clean up",
+        "Draw the areas",
+        "Create XPlanGML"
+      ],
+      "publisher": {
+        "@id": "https://www.nti-group.com/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.nti-group.com/#organization",
+      "name": "NTI",
+      "url": "https://www.nti-group.com/"
+    }
+  ]
+}
+</script>
+    <script type="module" crossorigin src="./assets/index-DRaEB045.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DQ_MJ3A1.css">
+  </head>
+  <body>
+    <div id="app"><!--[--><header class="nav svelte-1n46o8q"><button class="brand svelte-1n46o8q" aria-label="NTI SAGis XPlan AI"><!--[-1--><img src="./brand/nti-logo-black.svg" alt="NTI" width="70" height="27" class="svelte-1n46o8q"/><!--]--> <span class="product svelte-1n46o8q">SAGis XPlan AI</span></button> <nav class="svelte-1n46o8q"><button class="link svelte-1n46o8q" disabled=""><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14l11-7z" fill="currentColor"></path></svg><!----> Example</button> <button class="link svelte-1n46o8q"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" fill="none"></path></svg><!----> Digitalize a plan</button> <a class="link svelte-1n46o8q" href="https://www.nti-group.com/de/produkte/sagis-loesungen/sagis-ki/" hreflang="de" target="_blank" rel="noopener">Learn more &amp; contact us <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" fill="none"></path></svg><!----></a></nav> <div class="right svelte-1n46o8q"><button class="theme svelte-1n46o8q" title="Switch to dark mode" aria-label="Switch to dark mode"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 019.5 4 8.5 8.5 0 1020 14.5z" fill="none"></path></svg><!----></button> <div class="lang svelte-1n46o8q" role="group" aria-label="Language"><!--[--><a href="en.html" hreflang="en" lang="en" aria-current="page" class="svelte-1n46o8q on">EN</a><a href="./" hreflang="de" lang="de" class="svelte-1n46o8q">DE</a><!--]--></div></div></header> <main class="svelte-1n46o8q"><!--[0--><div><div class="landing svelte-33qn5r"><section class="hero svelte-33qn5r"><div class="copy svelte-33qn5r"><p class="overline svelte-33qn5r">AI-powered plan digitalization</p> <h1 class="svelte-33qn5r"><span class="t1 svelte-33qn5r">From plan drawing</span><br class="svelte-33qn5r"/> <span class="t2 svelte-33qn5r">to XPlanGML.</span></h1> <span class="redline svelte-33qn5r"></span> <p class="lead svelte-33qn5r">SAGis XPlan AI turns scanned land-use plans and legally binding PDF plans into digital plan data. The AI recognizes designations in the plan and converts them into a standard-compliant XPlanGML file.</p> <div class="ctas svelte-33qn5r"><button class="btn primary big svelte-33qn5r" disabled=""><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14l11-7z" fill="currentColor"></path></svg><!----> Watch the example</button> <button class="btn big svelte-33qn5r"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" fill="none"></path></svg><!----> Digitalize your own plan</button></div></div> <div class="visual svelte-33qn5r"><!--[-1--><!--]--></div></section> <section class="how svelte-33qn5r"><h2 class="svelte-33qn5r">How it works</h2> <span class="redline small svelte-33qn5r"></span> <p class="muted svelte-33qn5r">Six steps, fully automated.</p> <ol class="svelte-33qn5r"><!--[--><li class="panel svelte-33qn5r"><div class="ico svelte-33qn5r"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none"></path></svg><!----></div> <span class="n svelte-33qn5r">01</span> <h3 class="svelte-33qn5r">Read the plan</h3> <p class="svelte-33qn5r">The georeferenced plan is loaded and placed at its real location on the map.</p></li><li class="panel svelte-33qn5r"><div class="ico svelte-33qn5r"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16" fill="none"></path></svg><!----></div> <span class="n svelte-33qn5r">02</span> <h3 class="svelte-33qn5r">Find the map</h3> <p class="svelte-33qn5r">The AI finds the map on the sheet and leaves out the legend, title block and margins.</p></li><li class="panel svelte-33qn5r"><div class="ico svelte-33qn5r"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16M15 4v16" fill="none"></path></svg><!----></div> <span class="n svelte-33qn5r">03</span> <h3 class="svelte-33qn5r">Object recognition</h3> <p class="svelte-33qn5r">The AI recognizes what each area is intended for, such as housing, green space or roads.</p></li><li class="panel svelte-33qn5r"><div class="ico svelte-33qn5r"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" fill="none"></path></svg><!----></div> <span class="n svelte-33qn5r">04</span> <h3 class="svelte-33qn5r">Clean up</h3> <p class="svelte-33qn5r">Small errors and specks from the scan are removed automatically.</p></li><li class="panel svelte-33qn5r"><div class="ico svelte-33qn5r"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3" fill="none"></path></svg><!----></div> <span class="n svelte-33qn5r">05</span> <h3 class="svelte-33qn5r">Draw the areas</h3> <p class="svelte-33qn5r">The recognized areas get clean outlines and fit together without gaps.</p></li><li class="panel svelte-33qn5r"><div class="ico svelte-33qn5r"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8zM14 3v5h5M9 13h6M9 17h6" fill="none"></path></svg><!----></div> <span class="n svelte-33qn5r">06</span> <h3 class="svelte-33qn5r">Create XPlanGML</h3> <p class="svelte-33qn5r">The result is saved as an XPlanGML file, ready for your planning software.</p></li><!--]--></ol></section> <!--[-1--><!--]--></div><!----></div><!--]--></main> <footer class="svelte-1n46o8q"><a href="https://www.nti-group.com/de/produkte/sagis-loesungen/sagis-ki/" hreflang="de" target="_blank" rel="noopener">Learn more &amp; contact us</a> <a href="https://www.nti-group.com/de/ueber-nti/impressum/" target="_blank" rel="noopener">Legal notice</a> <a href="https://www.nti-group.com/de/ueber-nti/datenschutz-nti/" target="_blank" rel="noopener">Privacy notice</a></footer> <!--[-1--><!--]--><!--]--></div>
+    <noscript>
+      <p style="max-width: 640px; margin: 24px auto; padding: 0 24px">
+        Die Vorführung benötigt JavaScript. <span lang="en">The demo needs JavaScript.</span>
+        <a href="https://www.nti-group.com/de/produkte/sagis-loesungen/sagis-ki/">SAGis KI: Leistungen, Preise und Kontakt</a> ·
+        <a href="llms.txt">Beschreibung der Seite als Text</a>
+      </p>
+    </noscript>
+  </body>
+</html>
